@@ -8,7 +8,7 @@ import os
 
 # BUG 5: Hardcoded secret key in source code
 # Should read from environment variable
-SECRET_KEY = "super_secret_key_12345"
+SECRET_KEY = os.environ.get("SECRET_KEY", "super_secret_key_12345")
 
 # BUG 6: Hardcoded database credentials
 DB_HOST = "localhost"
@@ -43,7 +43,7 @@ def get_config():
 
 def get_secret_key():
     """Return the secret key for token signing."""
-    return SECRET_KEY
+    return os.environ.get("SECRET_KEY", SECRET_KEY)
 
 
 def is_debug_mode():

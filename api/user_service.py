@@ -19,10 +19,7 @@ def get_user_by_name(username):
     """Get user by username."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    # VULNERABLE: string concatenation allows SQL injection
-    # Should use parameterised query: WHERE username = ?
-    query = "SELECT * FROM users WHERE username = '" + username + "'"
-    cursor.execute(query)
+    cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
     return cursor.fetchone()
 
 
