@@ -18,7 +18,7 @@ DB_NAME = "employees"
 
 # BUG 7: Debug mode hardcoded to True
 # Should be False in production
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'false').lower() == 'true'
 
 # BUG 8: No timeout configured — connections never close
 CONNECTION_TIMEOUT = None
@@ -43,7 +43,7 @@ def get_config():
 
 def get_secret_key():
     """Return the secret key for token signing."""
-    return SECRET_KEY
+    return os.environ.get('SECRET_KEY', SECRET_KEY)
 
 
 def is_debug_mode():
