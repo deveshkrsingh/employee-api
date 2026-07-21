@@ -4,28 +4,18 @@ Loads application settings and secrets.
 """
 
 import os
+import secrets
 
+SECRET_KEY = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 
-# BUG 5: Hardcoded secret key in source code
-# Should read from environment variable
-SECRET_KEY = "super_secret_key_12345"
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_USER = os.environ.get("DB_USER", "admin")
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+DB_NAME = os.environ.get("DB_NAME", "employees")
 
-# BUG 6: Hardcoded database credentials
-DB_HOST = "localhost"
-DB_USER = "admin"
-DB_PASSWORD = "admin123"
-DB_NAME = "employees"
+DEBUG = os.environ.get("DEBUG", "false").lower() == "true"
 
-# BUG 7: Debug mode hardcoded to True
-# Should be False in production
-DEBUG = True
-
-# BUG 8: No timeout configured — connections never close
-CONNECTION_TIMEOUT = None
-
-# Correct pattern for reference (commented out)
-# SECRET_KEY = os.environ.get("SECRET_KEY")
-# DB_PASSWORD = os.environ.get("DB_PASSWORD")
+CONNECTION_TIMEOUT = 30
 
 
 def get_config():
@@ -42,8 +32,8 @@ def get_config():
 
 
 def get_secret_key():
-    """Return the secret key for token signing."""
-    return SECRET_KEY
+    """Return the secret key for token signing — re-reads env var each call."""
+    return os.environ.get("SECRET_KEY", SECRET_KEY)
 
 
 def is_debug_mode():
