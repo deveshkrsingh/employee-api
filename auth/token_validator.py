@@ -7,10 +7,11 @@ import time
 import hashlib
 
 
-# BUG 1: No null/None check — crashes if token is None
+# FIXED: Added null/None check — returns None gracefully instead of crashing
 def validate_token(token):
     """Validate JWT token and return user payload."""
-    # This will throw AttributeError if token is None
+    if token is None:
+        return None
     if token.startswith("Bearer "):
         token = token[7:]
     
